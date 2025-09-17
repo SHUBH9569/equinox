@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: loadbalancer
+  labels:
+    app: loadbalancer
+spec:
+  type: NodePort   # 👈 changed from ClusterIP
+  selector:
+    app: loadbalancer
+  ports:
+    - protocol: TCP
+      port: 80        # service port (inside cluster)
+      targetPort: 8083 # container port
+      nodePort: 30080  # 👈 external port (http://localhost:30080)

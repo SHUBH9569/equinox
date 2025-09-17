@@ -1,0 +1,48 @@
+version: "3.9"
+services:
+  backend1:
+    image: shubh341/go-backend-server
+    environment:
+      - PORT=5678
+    ports:
+      - "8081:5678"
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "256M"
+
+  backend2:
+    image: shubh341/go-backend-server
+    environment:
+      - PORT=5678
+    ports:
+      - "8082:5678"
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "256M"
+
+  loadbalancer:
+    build: .
+    ports:
+      - "8083:8083"
+    depends_on:
+      - backend1
+      - backend2
+    environment:
+      - SERVERS=http://backend1:5678,http://backend2:5678
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: "512M"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8083/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
