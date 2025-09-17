@@ -1,0 +1,22 @@
+# Executable
+gin-project-name
+
+# Go build cache and modules
+.cache/
+.bin/
+go.sum
+
+# Vendor directory (optional, but recommended to ignore)
+vendor/
+
+# Environment variables
+.env
+.env.*
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.bak
+.DS_Store
+*.log
